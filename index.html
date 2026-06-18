@@ -1,0 +1,956 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telefonų remontas · Aleksotas · Kaunas</title>
+  <meta name="description" content="Profesionalus telefonų remontas Kaune, Aleksotas rajone. Ekranų, baterijų, nugarėlių keitimas. Tą pačią dieną. Veiverių g. 153, LONGAS." />
+
+  <!-- ponytail: Tailwind CDN + inline config. No build step, single file, instant edit. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Inter = closest open substitute for Forma DJR Micro (per DESIGN-hp.md) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:        '#024ad8',
+            'primary-brt':  '#296ef9',
+            'primary-deep': '#0e3191',
+            'primary-soft': '#c9e0fc',
+            ink:            '#1a1a1a',
+            'ink-soft':     '#292929',
+            cloud:          '#f7f7f7',
+            fog:            '#e8e8e8',
+            steel:          '#c2c2c2',
+            graphite:       '#636363',
+            charcoal:       '#3d3d3d',
+            hairline:       '#e8e8e8',
+            coral:          '#ff5050',
+          },
+          fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+          maxWidth:   { content: '1366px' },
+          borderRadius: { card: '16px', btn: '4px' },
+          boxShadow:  { lift: '0 2px 8px rgba(26,26,26,0.08)', float: '0 8px 24px rgba(26,26,26,0.12)' },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', Arial, sans-serif; color: #1a1a1a; overflow-x: hidden; }
+    /* Display headlines: weight 500, tight 1.0 line-height (DESIGN-hp.md) */
+    .display { font-weight: 500; line-height: 1.0; letter-spacing: 0; }
+    /* Swappable image placeholder — replace the whole .ph div with <img> in phase two */
+    .ph { position: relative; background: linear-gradient(135deg,#f7f7f7 0%,#e8e8e8 100%);
+          display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .ph > span { font-size: 11px; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase;
+                 color: #636363; padding: 12px; max-width: 90%; }
+    .ph::after { content: ""; position: absolute; inset: 0;
+                 background-image: radial-gradient(circle at 1px 1px, rgba(99,99,99,.18) 1px, transparent 0);
+                 background-size: 14px 14px; opacity: .5; }
+    /* HP-style blue chevron slash motif (DESIGN-hp.md signature) */
+    .chevron { position: absolute; background: #024ad8; width: 46px; transform: skewX(-22deg); }
+    /* 3D image marquee — CSS-only stand-in for the Aceternity ThreeDMarquee */
+    .mq-wrap { overflow: hidden; }
+    .mq-stage { display:flex; align-items:center; justify-content:center; height:480px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 50%, transparent 100%);
+              mask-image: radial-gradient(ellipse at center, #000 50%, transparent 100%); }
+    .mq-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; width:122%;
+      transform: rotateX(48deg) rotateZ(-42deg) scale(1.08); transform-origin:center; }
+    .mq-col { display:flex; flex-direction:column; will-change:transform; }
+    .mq-col img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;
+      box-shadow:0 10px 28px rgba(0,0,0,.35); background:#1f2937; margin-bottom:16px; }
+    .mq-col:nth-child(odd)  { animation: mqUp 30s linear infinite; }
+    .mq-col:nth-child(even) { animation: mqDown 30s linear infinite; }
+    @keyframes mqUp   { from{transform:translateY(0)}    to{transform:translateY(-50%)} }
+    @keyframes mqDown { from{transform:translateY(-50%)} to{transform:translateY(0)} }
+    @media (max-width:640px){ .mq-stage{height:340px} .mq-grid{width:170%} }
+    /* full-screen hero variant — grid fills the section, no edge mask */
+    .mq-fill { height:100% !important; -webkit-mask-image:none; mask-image:none; }
+    .mq-fill .mq-grid { width:160%; transform: rotateX(45deg) rotateZ(-42deg) scale(1.35); }
+    @media (max-width:640px){ .mq-fill .mq-grid { width:320%; transform: rotateX(40deg) rotateZ(-42deg) scale(3.0); } }
+    @media (prefers-reduced-motion: reduce){ .mq-col{ animation:none !important; } }
+
+    /* ─── animation foundation ───────────────────────────────── */
+    :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); --ease-fast: cubic-bezier(0.25, 1, 0.5, 1); }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+    .hero-tagline  { animation: fadeUp 0.6s  0.10s var(--ease) both; }
+    .hero-headline { animation: fadeUp 0.75s 0.25s var(--ease) both; }
+    .hero-cta      { animation: fadeUp 0.6s  0.50s var(--ease) both; }
+    @keyframes starShimmer {
+      0%   { opacity:0.25; transform:scaleX(0.82); }
+      65%  { transform:scaleX(1.1); }
+      100% { opacity:1; transform:scaleX(1); }
+    }
+    @keyframes blobDrift1 { 0%,100%{transform:scale(1) translate(0,0)} 50%{transform:scale(1.07) translate(7px,-9px)} }
+    @keyframes blobDrift2 { 0%,100%{transform:scale(1) translate(0,0)} 50%{transform:scale(1.09) translate(-5px,8px)} }
+    @keyframes blobDrift3 { 0%,100%{transform:scale(1)}                50%{transform:scale(1.15)} }
+
+    /* ─── reduced motion: disable everything ─────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white antialiased">
+
+  <!-- ============ NAV ============ -->
+  <header class="sticky top-0 z-50 bg-white border-b border-hairline">
+    <nav class="mx-auto max-w-content flex items-center gap-4 px-4 sm:px-6 lg:px-8 h-16">
+
+      <!-- LOGO -->
+      <a href="#" id="logo" class="shrink-0 flex items-center" aria-label="Home">
+        <img src="assets/logo.png" alt="Logo" class="w-10 h-10 object-contain" />
+      </a>
+
+      <!-- Desktop nav links + mega dropdowns (populated by renderNav at end of body) -->
+      <ul id="navDesktop" class="hidden xl:flex items-center gap-0 text-[14px] ml-1"></ul>
+
+      <!-- Right cluster -->
+      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+        <button class="grid place-items-center w-10 h-10 text-ink hover:text-primary transition-colors" aria-label="Search">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <!-- Language toggle EN / LT — sits right before the hamburger -->
+        <div data-no-i18n class="flex items-center rounded-btn border border-steel overflow-hidden text-xs font-semibold shrink-0">
+          <button type="button" data-lang-opt="en" class="px-2.5 h-8 transition-colors">EN</button>
+          <button type="button" data-lang-opt="lt" class="px-2.5 h-8 border-l border-steel transition-colors">LT</button>
+        </div>
+        <!-- Hamburger -->
+        <button id="menuBtn" class="xl:hidden grid place-items-center w-10 h-10 text-ink" aria-label="Menu" aria-expanded="false">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile drawer — accordion (populated by renderNav at end of body) -->
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-hairline bg-white max-h-[80vh] overflow-y-auto">
+      <div id="navMobile" class="px-4 py-1"></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO (full-screen, moving 3D grid background) ============ -->
+    <section class="relative isolate min-h-screen flex items-center justify-center overflow-hidden bg-white text-ink">
+      <!-- moving 3D grid background (Aceternity-style) -->
+      <div class="mq-wrap absolute inset-0">
+        <div class="mq-stage mq-fill">
+          <div id="mqGrid" class="mq-grid"></div>
+        </div>
+      </div>
+      <!-- wave bottom transition -->
+      <div class="absolute bottom-0 left-0 right-0 z-20 leading-[0]">
+        <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16 sm:h-20 md:h-24">
+          <path d="M0,45 C240,90 480,0 720,45 C960,90 1200,0 1440,45 L1440,90 L0,90 Z" fill="white"/>
+        </svg>
+      </div>
+      <!-- centered hero content — no overlays, white bg shows through grid gaps -->
+      <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 text-center py-24">
+        <p class="text-sm font-medium tracking-wide text-white/70 mb-5 hero-tagline">Phone Repair Shop · Aleksotas, Kaunas</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] hero-headline">
+          Professional phone repair. Same day.
+        </h1>
+        <a href="tel:0600032008" class="inline-flex items-center justify-center mt-9 bg-primary hover:bg-primary-deep text-white text-sm font-semibold px-7 h-12 rounded-btn transition-colors shadow-xl hero-cta">Book a Repair</a>
+      </div>
+    </section>
+
+    <!-- ============ OUR PRODUCTS ============ -->
+    <section class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <h2 class="display text-2xl sm:text-[32px] text-ink mb-8">Our Services</h2>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x divide-hairline">
+        <li class="px-3 py-4 flex flex-col items-center text-center gap-3">
+          <div class="ph w-full aspect-square max-w-[120px] rounded-lg" data-asset="prod-laptops"><span>Screen Repair</span></div>
+          <span class="text-[15px] font-medium">Screen Repair</span>
+        </li>
+        <li class="px-3 py-4 flex flex-col items-center text-center gap-3">
+          <div class="ph w-full aspect-square max-w-[120px] rounded-lg" data-asset="prod-desktops"><span>Back Glass Repair</span></div>
+          <span class="text-[15px] font-medium">Back Glass Repair</span>
+        </li>
+        <li class="px-3 py-4 flex flex-col items-center text-center gap-3">
+          <div class="ph w-full aspect-square max-w-[120px] rounded-lg" data-asset="prod-printers"><span>Battery Replacement</span></div>
+          <span class="text-[15px] font-medium">Battery Replacement</span>
+        </li>
+        <li class="px-3 py-4 flex flex-col items-center text-center gap-3">
+          <div class="ph w-full aspect-square max-w-[120px] rounded-lg" data-asset="prod-cartridges"><span>Fast Diagnostics</span></div>
+          <span class="text-[15px] font-medium">Fast Diagnostics</span>
+        </li>
+        <li class="px-3 py-4 flex flex-col items-center text-center gap-3">
+          <div class="ph w-full aspect-square max-w-[120px] rounded-lg" data-asset="prod-monitors"><span>Computer Repair</span></div>
+          <span class="text-[15px] font-medium">Computer Repair</span>
+        </li>
+        <li class="px-3 py-4 flex flex-col items-center text-center gap-3">
+          <div class="ph w-full aspect-square max-w-[120px] rounded-lg" data-asset="prod-enterprise"><span>Phone Accessories</span></div>
+          <span class="text-[15px] font-medium">Phone Accessories</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ SHOP THESE MUST HAVES ============ -->
+    <section class="bg-cloud">
+      <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <h2 class="display text-2xl sm:text-[32px] text-ink mb-8">Most Requested Repairs</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-white rounded-card shadow-lift p-5 flex flex-col">
+            <div class="ph rounded-lg aspect-[4/3] mb-5" data-asset="must-z"><span>Screen Replacement</span></div>
+            <h3 class="font-semibold text-lg mb-2">Screen Replacement</h3>
+            <p class="text-[15px] text-charcoal leading-relaxed mb-5">iPhone, Samsung, Xiaomi, Huawei and other brands. Original &amp; quality parts.</p>
+            <a href="tel:0600032008" class="mt-auto self-start bg-primary hover:bg-primary-deep text-white text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn transition-colors">Learn More</a>
+          </article>
+          <article class="bg-white rounded-card shadow-lift p-5 flex flex-col">
+            <div class="ph rounded-lg aspect-[4/3] mb-5" data-asset="must-omnibook"><span>Back Glass Replacement</span></div>
+            <h3 class="font-semibold text-lg mb-2">Back Glass Replacement</h3>
+            <p class="text-[15px] text-charcoal leading-relaxed mb-5">Cracked back glass on your phone? We replace it fast, same day.</p>
+            <a href="tel:0600032008" class="mt-auto self-start bg-primary hover:bg-primary-deep text-white text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn transition-colors">Learn More</a>
+          </article>
+          <article class="bg-white rounded-card shadow-lift p-5 flex flex-col">
+            <div class="ph rounded-lg aspect-[4/3] mb-5" data-asset="must-omnidesk"><span>Battery Replacement</span></div>
+            <h3 class="font-semibold text-lg mb-2">Battery Replacement</h3>
+            <p class="text-[15px] text-charcoal leading-relaxed mb-5">Swollen or dead battery? We replace it on the spot — any brand.</p>
+            <a href="tel:0600032008" class="mt-auto self-start bg-primary hover:bg-primary-deep text-white text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn transition-colors">Learn More</a>
+          </article>
+          <article class="bg-white rounded-card shadow-lift p-5 flex flex-col">
+            <div class="ph rounded-lg aspect-[4/3] mb-5" data-asset="must-monitors"><span>Free Diagnostics</span></div>
+            <h3 class="font-semibold text-lg mb-2">Free Diagnostics</h3>
+            <p class="text-[15px] text-charcoal leading-relaxed mb-5">Not sure what's wrong? Bring it in — we diagnose for free in minutes.</p>
+            <a href="tel:0600032008" class="mt-auto self-start bg-primary hover:bg-primary-deep text-white text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn transition-colors">Learn More</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK RELATIONSHIP INDEX (dark slab) ============ -->
+    <section class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="relative rounded-card overflow-hidden bg-ink text-white">
+        <!-- ASSET background -->
+        <div class="ph absolute inset-0 rounded-none opacity-60" data-asset="work-index"><span>People working at desk · 16:9</span></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/20"></div>
+        <div class="relative max-w-xl p-8 sm:p-12 lg:p-16">
+          <p class="text-sm text-white/80 mb-4">4.8 ★ · 42 Google Reviews</p>
+          <h2 class="display text-3xl sm:text-4xl lg:text-[44px] mb-5">We fix what others couldn't.</h2>
+          <p class="text-[15px] sm:text-base text-white/85 leading-relaxed mb-7 max-w-md">Our technicians work fast and professionally. We quote a price upfront — no hidden fees. Parts ordered from abroad when not available in Lithuania.</p>
+          <a href="tel:0600032008" class="inline-block bg-white text-ink text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn hover:bg-white/90 transition-colors">Call Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHIFT IT (chevrons + 2 CTAs) ============ -->
+    <section class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- image with chevron decorations -->
+        <div class="relative">
+          <span class="chevron hidden sm:block -left-2 top-6 bottom-6"></span>
+          <span class="chevron hidden sm:block -right-2 top-6 bottom-6"></span>
+          <div class="ph relative z-10 rounded-card aspect-[4/3] mx-6 shadow-lift" data-asset="shift-it"><span>IT dashboard on laptop · 4:3</span></div>
+        </div>
+        <div>
+          <h2 class="display text-3xl sm:text-4xl lg:text-[44px] text-ink mb-5">Best price in Kaunas — guaranteed.</h2>
+          <p class="text-base text-charcoal leading-relaxed mb-8 max-w-md">Customers consistently praise our pricing. We give you a quote immediately, on the spot — no hidden charges, no surprises.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:0600032008" class="inline-block bg-ink hover:bg-ink-soft text-white text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn transition-colors">Call (0-600) 32008</a>
+            <a href="#" class="inline-block border border-ink text-ink text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn hover:bg-ink hover:text-white transition-colors">Working Hours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HP + FERRARI (gray slab) ============ -->
+    <section class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 pb-14 lg:pb-20">
+      <div class="relative rounded-card overflow-hidden bg-gradient-to-r from-steel/60 to-fog min-h-[300px] lg:min-h-[380px] flex">
+        <div class="relative z-10 max-w-lg p-8 sm:p-12 lg:p-16 self-center">
+          <h2 class="display text-3xl sm:text-4xl lg:text-[44px] text-ink mb-5">Find us: Veiverių g. 153, Kaunas</h2>
+          <p class="text-base text-charcoal leading-relaxed mb-7 max-w-sm">Inside the LONGAS shopping centre, Aleksotas district. Mon–Fri 09:00–17:00. Closed weekends.</p>
+          <a href="https://maps.google.com/?q=Veiverių+g.+153,+Kaunas" target="_blank" rel="noopener" class="inline-block border border-ink text-ink text-sm font-semibold px-6 h-11 leading-[44px] rounded-btn hover:bg-ink hover:text-white transition-colors">Get Directions</a>
+        </div>
+        <!-- ASSET: F1 drivers, anchored right -->
+        <div class="ph absolute right-0 top-0 bottom-0 w-1/2 rounded-none hidden sm:flex" data-asset="ferrari"><span>Two F1 drivers in HP·Ferrari suits</span></div>
+      </div>
+    </section>
+
+    <!-- ============ CUSTOMER STORIES — stagger carousel ============ -->
+    <section data-no-i18n class="relative py-12 lg:py-16 overflow-hidden" style="background:#024ad8;">
+      <!-- Organic blob decorations -->
+      <div style="position:absolute;top:-55px;left:-55px;width:230px;height:230px;border-radius:40% 60% 62% 38%/45% 44% 56% 55%;background:rgba(0,0,0,0.18);pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-55px;right:-55px;width:210px;height:210px;border-radius:58% 42% 36% 64%/55% 58% 42% 45%;background:rgba(0,0,0,0.14);pointer-events:none;"></div>
+      <div style="position:absolute;top:36%;left:-28px;width:95px;height:95px;border-radius:50%;background:rgba(0,0,0,0.09);pointer-events:none;"></div>
+      <!-- White inner panel -->
+      <div class="relative mx-4 sm:mx-8 lg:mx-auto lg:max-w-[1140px] bg-white rounded-3xl pt-12 overflow-hidden">
+        <h2 class="text-center font-light text-ink leading-tight mb-2 px-6" style="font-size:clamp(26px,4vw,40px);">Ką sako mūsų klientai</h2>
+        <!-- Stagger carousel viewport -->
+        <div id="staggerVP" style="position:relative;overflow:hidden;height:570px;" aria-label="Atsiliepimai">
+          <div id="staggerTrack" style="position:absolute;inset:0;" aria-live="polite"></div>
+          <!-- Navigation -->
+          <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20;">
+            <button id="stPrev" aria-label="Ankstesnis" style="width:56px;height:56px;border:2px solid #e8e8e8;background:white;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background .2s,border-color .2s;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button id="stNext" aria-label="Kitas" style="width:56px;height:56px;background:white;border:2px solid #e8e8e8;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background-color .2s,border-color .2s;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+    (function(){
+      var REVIEWS = [
+        {name:'Lina K.',  init:'LK', bg:'#e0e7ff', fg:'#3730a3', text:'Labai greitai – tą pačią dieną sutaisė nebeveikiantį iPhone! Tikrai rekomenduoju, aptarnavimas puikus.'},
+        {name:'T. Kani',  init:'TK', bg:'#dcfce7', fg:'#166534', text:'Sutaisė telefoną, kurio kiti nesugebejo! Darbas atliktas vietoje ir greitai – labai patiko.'},
+        {name:'Zdr Spr',  init:'ZS', bg:'#fef9c3', fg:'#854d0e', text:'Profesionalus ir kultūringas aptarnavimas. Kompiuterio gedimą nustatė per kelias minutes – už ačiū.'},
+        {name:'D. M.',    init:'DM', bg:'#fce7f3', fg:'#9d174d', text:'Aptarnavimas itin greitas ir malonus. Iš karto pasakė preliminarią taisymo kainą – jokių netikėtumų.'},
+        {name:'A. B.',    init:'AB', bg:'#e0f2fe', fg:'#075985', text:'Taisė Samsung ekraną – greitas aptarnavimas, kokybiškas darbas. Kaina pasakyta iš karto, be papildomų mokesčių.'},
+      ];
+
+      var list = REVIEWS.slice();
+      var track = document.getElementById('staggerTrack');
+      var SQRT_5000 = Math.sqrt(5000);
+      var timer;
+      var cardEls = [];   // stable DOM nodes, indexed by REVIEWS index
+      var prevCenter = -1;
+      var size = window.innerWidth < 640 ? 290 : 365;
+
+      /* ── Build DOM elements ONCE per review ─────────────────── */
+      function buildCards() {
+        REVIEWS.forEach(function(r, i) {
+          var el = document.createElement('div');
+          el.dataset.ri = i;
+          el.style.cssText = [
+            'position:absolute', 'left:50%', 'top:50%',
+            'width:' + size + 'px', 'height:' + size + 'px',
+            'padding:32px', 'box-sizing:border-box', 'cursor:pointer',
+            'z-index:0', 'opacity:0',
+            'border:2px solid #e8e8e8', 'background-color:#ffffff', 'box-shadow:none',
+            'clip-path:polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0)',
+            'transform:translate(-50%,-50%)',
+            'transition:transform 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.4s cubic-bezier(0.22,1,0.36,1), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
+          ].join(';');
+
+          var diag = document.createElement('span');
+          diag.style.cssText = 'position:absolute;right:-2px;top:48px;width:' + SQRT_5000 + 'px;height:2px;background:#e8e8e8;transform:rotate(45deg);transform-origin:top right;display:block;pointer-events:none;';
+          el.appendChild(diag);
+
+          var stars = document.createElement('div');
+          stars.dataset.role = 'stars';
+          stars.style.cssText = 'font-size:13px;color:#f59e0b;letter-spacing:3px;margin-bottom:12px;';
+          stars.textContent = '★★★★★';
+          el.appendChild(stars);
+
+          var q = document.createElement('h3');
+          q.dataset.role = 'quote';
+          q.style.cssText = 'font-size:' + (size < 300 ? '13px' : '16px') + ';font-weight:500;color:#1a1a1a;margin:0;line-height:1.5;';
+          q.textContent = '”' + r.text + '”';
+          el.appendChild(q);
+
+          var by = document.createElement('p');
+          by.dataset.role = 'by';
+          by.style.cssText = 'position:absolute;bottom:28px;left:32px;right:32px;font-size:12px;font-style:italic;color:#636363;margin:0;';
+          by.textContent = '– ' + r.name + ' · Google';
+          el.appendChild(by);
+
+          el.onclick = function() {
+            var ri = parseInt(this.dataset.ri);
+            var listIndex = -1;
+            for (var j = 0; j < list.length; j++) { if (list[j] === REVIEWS[ri]) { listIndex = j; break; } }
+            if (listIndex < 0) return;
+            var n = list.length;
+            var pos = n % 2 ? listIndex - (n+1)/2 : listIndex - n/2;
+            if (pos !== 0) { go(pos); resetTimer(); }
+          };
+
+          track.appendChild(el);
+          cardEls[i] = el;
+        });
+      }
+
+      /* ── Update styles on existing nodes (no innerHTML wipe) ── */
+      function render() {
+        var n = list.length;
+        list.forEach(function(r, index) {
+          var pos    = n % 2 ? index - (n+1)/2 : index - n/2;
+          var isCenter = pos === 0;
+          var tx  = (size / 1.5) * pos;
+          var ty  = isCenter ? -65 : (pos % 2 ? 15 : -15);
+          var rot = isCenter ? 0   : (pos % 2 ? 2.5 : -2.5);
+          var zi  = isCenter ? 10  : Math.max(0, 5 - Math.abs(Math.round(pos)));
+          var op  = isCenter ? 1   : Math.max(0.42, 0.95 - Math.abs(pos) * 0.17);
+          var ri  = REVIEWS.indexOf(r);
+          var el  = cardEls[ri];
+          if (!el) return;
+
+          el.style.transform       = 'translate(-50%,-50%) translateX(' + tx + 'px) translateY(' + ty + 'px) rotate(' + rot + 'deg)';
+          el.style.opacity         = op;
+          el.style.zIndex          = zi;
+          el.style.backgroundColor = '#ffffff';
+          el.style.borderColor     = isCenter ? '#c2c2c2' : '#e8e8e8';
+          el.style.boxShadow       = isCenter ? '0 6px 24px rgba(0,0,0,0.10)' : 'none';
+
+          var stars = el.querySelector('[data-role=”stars”]');
+          var qt    = el.querySelector('[data-role=”quote”]');
+          var by    = el.querySelector('[data-role=”by”]');
+
+          if (stars) stars.style.color  = '#f59e0b';
+          if (qt)    qt.style.color     = '#1a1a1a';
+          if (by)    by.style.color     = '#636363';
+
+          // restart star shimmer only when this card newly becomes center
+          if (isCenter && ri !== prevCenter) {
+            if (stars) {
+              stars.style.animation = 'none';
+              void stars.offsetWidth; // force reflow so animation restarts
+              stars.style.animation = 'starShimmer 0.5s 0.15s cubic-bezier(0.22,1,0.36,1) both';
+            }
+            prevCenter = ri;
+          }
+        });
+      }
+
+      function go(steps) {
+        var nl = list.slice();
+        if (steps > 0) {
+          for (var i = 0; i < steps; i++) nl.push(nl.shift());
+        } else {
+          for (var i = 0; i > steps; i--) nl.unshift(nl.pop());
+        }
+        list = nl;
+        render();
+      }
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(function() { go(1); }, 5500);
+      }
+
+      document.getElementById('stPrev').onclick = function() { go(-1); resetTimer(); };
+      document.getElementById('stNext').onclick = function() { go(1);  resetTimer(); };
+
+      var tx0 = 0;
+      var vp = document.getElementById('staggerVP');
+      vp.addEventListener('touchstart', function(e) { tx0 = e.touches[0].clientX; }, {passive:true});
+      vp.addEventListener('touchend',   function(e) { var dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); resetTimer(); } }, {passive:true});
+      vp.addEventListener('mouseenter', function() { clearInterval(timer); });
+      vp.addEventListener('mouseleave', function() { resetTimer(); });
+
+      window.addEventListener('resize', function() {
+        var newSize = window.innerWidth < 640 ? 290 : 365;
+        if (newSize !== size) {
+          size = newSize;
+          cardEls.forEach(function(el) {
+            if (!el) return;
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+            var q = el.querySelector('[data-role=”quote”]');
+            if (q) q.style.fontSize = size < 300 ? '13px' : '16px';
+          });
+        }
+        render();
+      });
+
+      buildCards();
+      render();
+      resetTimer();
+    })();
+    </script>
+
+    <!-- ============ HOW CAN WE HELP (dark photo band) ============ -->
+    <section class="relative bg-ink text-white overflow-hidden">
+      <div class="ph absolute inset-0 rounded-none opacity-40" data-asset="help-band"><span>Lifestyle support photo · full-bleed</span></div>
+      <div class="absolute inset-0 bg-ink/50"></div>
+      <div class="relative mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center">
+        <h2 class="display text-3xl sm:text-4xl lg:text-5xl mb-12">Get in touch</h2>
+        <ul class="flex flex-wrap justify-center gap-x-10 gap-y-8">
+          <li class="flex flex-col items-center gap-3 w-32">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="text-sm">Call (0-600) 32008</span>
+          </li>
+          <li class="flex flex-col items-center gap-3 w-32">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="text-sm">Veiverių g. 153, Kaunas</span>
+          </li>
+          <li class="flex flex-col items-center gap-3 w-32">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span class="text-sm">Mon–Fri 09:00–17:00</span>
+          </li>
+          <li class="flex flex-col items-center gap-3 w-32">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span class="text-sm">Free Diagnostics</span>
+          </li>
+          <li class="flex flex-col items-center gap-3 w-32">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <span class="text-sm">Phone Accessories</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PRE-FOOTER UTILITY ============ -->
+  <div class="border-b border-hairline">
+    <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 text-sm text-charcoal">
+      <span>Useful links</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </div>
+  <div class="border-b border-hairline">
+    <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3 text-sm text-charcoal">
+      <span>Country/Region:</span>
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <span class="font-medium text-ink">Lithuania</span>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink text-white">
+    <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-8">
+        <div>
+          <h3 class="font-semibold mb-4">About Us</h3>
+          <ul class="space-y-2.5 text-sm text-steel">
+            <li><a href="#" class="hover:text-white">About the shop</a></li>
+            <li><a href="https://www.facebook.com/p/Telefonu-Remontas-Aleksotas-100059176264989/" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li>
+            <li><a href="https://www.facebook.com/p/Telefonu-Remontas-Aleksotas-100059176264989/" target="_blank" rel="noopener" class="hover:text-white">Google Reviews</a></li>
+            <li><a href="tel:0600032008" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Services</h3>
+          <ul class="space-y-2.5 text-sm text-steel">
+            <li><a href="#" class="hover:text-white">Screen Repair</a></li>
+            <li><a href="#" class="hover:text-white">Battery Replacement</a></li>
+            <li><a href="#" class="hover:text-white">Back Glass Repair</a></li>
+            <li><a href="#" class="hover:text-white">Diagnostics</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Contact</h3>
+          <ul class="space-y-2.5 text-sm text-steel">
+            <li><a href="tel:0600032008" class="hover:text-white">(0-600) 32008</a></li>
+            <li><a href="https://maps.google.com/?q=Veiverių+g.+153,+Kaunas" target="_blank" rel="noopener" class="hover:text-white">Veiverių g. 153-236, Kaunas</a></li>
+            <li><a href="#" class="hover:text-white">Mon–Fri 09:00–17:00</a></li>
+            <li><a href="#" class="hover:text-white">Closed weekends</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Brands We Repair</h3>
+          <ul class="space-y-2.5 text-sm text-steel">
+            <li><a href="#" class="hover:text-white">Apple iPhone</a></li>
+            <li><a href="#" class="hover:text-white">Samsung Galaxy</a></li>
+            <li><a href="#" class="hover:text-white">Xiaomi &amp; Huawei</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-4">Stay connected</h3>
+          <div class="flex gap-4 text-steel">
+            <a href="#" aria-label="LinkedIn" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 18V10h-2.5v8zM7.25 8.75a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM18 18v-4.4c0-2.35-1.25-3.45-2.93-3.45-1.35 0-1.96.74-2.3 1.27V10H10.3v8h2.5v-4.3c0-1.13.21-2.23 1.62-2.23 1.38 0 1.4 1.3 1.4 2.3V18z"/></svg></a>
+            <a href="#" aria-label="Instagram" class="hover:text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="X" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.65l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.16 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="TikTok" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.75V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg></a>
+            <a href="#" aria-label="YouTube" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23 12s0-3.5-.45-5.2a2.78 2.78 0 0 0-1.95-2C18.88 4.3 12 4.3 12 4.3s-6.88 0-8.6.5a2.78 2.78 0 0 0-1.95 2C1 8.5 1 12 1 12s0 3.5.45 5.2a2.78 2.78 0 0 0 1.95 2c1.72.5 8.6.5 8.6.5s6.88 0 8.6-.5a2.78 2.78 0 0 0 1.95-2C23 15.5 23 12 23 12zM9.75 15.5v-7l6 3.5z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/15 mt-12 pt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-steel">
+        <p>&copy; 2026 Telefonų remontas, Aleksotas &middot; Veiverių g. 153-236, Kaunas</p>
+        <ul class="flex flex-wrap gap-4">
+          <li><a href="#" class="hover:text-white">Privacy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Use</a></li>
+          <li><a href="#" class="hover:text-white">Accessibility</a></li>
+          <li><a href="#" class="hover:text-white">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       NAV DATA (bilingual). Edit a label once → both menus update.
+       item  = [EN, LT, asset-id]      deals = [EN, LT] | null
+       ============================================================ */
+    const NAV = [
+      { title:["Services","Paslaugos"], deals:["Today's Offers","Šiandienos pasiūlymai"],
+        featured:[["Screen Repair","Ekranų keitimas"],["Battery Replacement","Baterijų keitimas"],["Back Glass Repair","Nugarėlių keitimas"]],
+        items:[["Screen Repair","Ekranų keitimas","nav-laptops-home"],["Battery Replacement","Baterijų keitimas","nav-laptops-work"],["Back Glass Repair","Nugarėlių keitimas","nav-laptops-mobilews"],["Diagnostics","Diagnostika","nav-laptops-gaming"]] },
+      { title:["Brands","Markės"], deals:["All Brands","Visos markės"], featured:[],
+        items:[["Apple iPhone","Apple iPhone","nav-desktops-home"],["Samsung","Samsung","nav-desktops-work"],["Xiaomi","Xiaomi","nav-desktops-ws"],["Huawei","Huawei","nav-desktops-gaming"]] },
+      { title:["Pricing","Kainos"], deals:["Free Estimate","Nemokama sąmata"], featured:[],
+        items:[["Screen Prices","Ekranų kainos","nav-printers-home"],["Battery Prices","Baterijų kainos","nav-printers-work"],["Other Repairs","Kiti remontai","nav-printers-ink"],["Free Estimate","Nemokama sąmata","nav-printers-large"]] },
+      { title:["Accessories","Priedai"], deals:["New Arrivals","Nauji priedai"],
+        featured:[["Cases","Dėklai"],["Chargers","Įkrovikliai"],["Screen Protectors","Apsauginiai stiklai"]],
+        items:[["Cases","Dėklai","nav-acc-monitors"],["Chargers","Įkrovikliai","nav-acc-gaming"],["Screen Protectors","Apsauginiai stiklai","nav-acc-video"],["Cables","Kabeliai","nav-acc-care"]] },
+      { title:["Reviews","Atsiliepimai"], deals:["4.8 ★ Google","4.8 ★ Google"],
+        featured:[["Google Reviews","Google atsiliepimai"],["Facebook Reviews","Facebook atsiliepimai"]],
+        items:[["Google Reviews","Google atsiliepimai","nav-sub-ink"],["Facebook Reviews","Facebook atsiliepimai","nav-sub-allin"],["Our Story","Mūsų istorija","nav-sub-business"],["Gallery","Galerija","nav-sub-my"]] },
+      { title:["About Us","Apie mus"], deals:null,
+        featured:[["Our Team","Mūsų komanda"],["Location","Vieta"],["Working Hours","Darbo valandos"],["Our Story","Mūsų istorija"]],
+        items:[["About","Apie mus","nav-biz-software"],["Our Team","Mūsų komanda","nav-biz-computers"],["Location","Vieta","nav-biz-printers"],["Working Hours","Darbo valandos","nav-biz-poly"]] },
+      { title:["Contact","Kontaktai"], deals:null,
+        featured:[["Call Us","Skambinti"],["Get Directions","Maršrutas"],["Facebook","Facebook"]],
+        items:[["Call Us","Skambinti","nav-sup-troubleshoot"],["Get Directions","Maršrutas","nav-sup-drivers"],["WhatsApp","WhatsApp","nav-sup-warranty"],["Facebook","Facebook","nav-sup-contact"]] },
+    ];
+
+    const tagIcon = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>';
+    const chev = c => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
+    const pick = (pair, lang) => lang === 'lt' ? pair[1] : pair[0];
+
+    function menuInner(m, lang){
+      const rows = m.items.map(([en,lt,asset]) => `
+        <a href="#" class="flex items-center gap-3 py-2 text-ink hover:text-primary transition-colors">
+          <span class="ph rounded-md w-14 h-14 shrink-0" data-asset="${asset}"></span>
+          <span class="text-[15px]">${lang === 'lt' ? lt : en}</span>
+        </a>`).join('');
+      const deals = m.deals ? `
+        <a href="#" class="flex items-center gap-2 py-2 mt-1 text-primary text-[15px] font-medium hover:underline">${tagIcon}${pick(m.deals,lang)}</a>` : '';
+      const feat = m.featured.length ? `
+        <div class="mt-2 pt-3 border-t border-hairline">
+          <p class="text-xs font-bold uppercase tracking-wide text-ink mb-1.5">${lang === 'lt' ? 'Rekomenduojama' : 'Featured'}</p>
+          ${m.featured.map(p => `<a href="#" class="block py-1.5 text-[15px] text-primary hover:underline">${pick(p,lang)}</a>`).join('')}
+        </div>` : '';
+      return rows + deals + feat;
+    }
+
+    function renderNav(lang){
+      document.getElementById('navDesktop').innerHTML = NAV.map((m,i) => {
+        const align = i >= 4 ? 'right-0' : 'left-0';     // right-edge items open leftward
+        return `
+        <li class="relative group">
+          <a href="#" class="flex items-center gap-1 px-2 py-2 whitespace-nowrap hover:text-primary transition-colors">
+            ${pick(m.title,lang)} ${chev('w-3.5 h-3.5 transition-transform group-hover:rotate-180')}
+          </a>
+          <div class="absolute ${align} top-full hidden group-hover:block group-focus-within:block z-50 pt-2">
+            <div class="bg-white border border-hairline rounded-card shadow-float w-[360px] p-4">${menuInner(m,lang)}</div>
+          </div>
+        </li>`;
+      }).join('');
+
+      document.getElementById('navMobile').innerHTML = NAV.map(m => `
+        <div class="border-b border-hairline">
+          <button type="button" class="accBtn w-full flex justify-between items-center py-3 text-[17px]" aria-expanded="false">
+            ${pick(m.title,lang)} ${chev('accChev w-5 h-5 text-graphite transition-transform')}
+          </button>
+          <div class="accPanel hidden pb-3 pl-1">${menuInner(m,lang)}</div>
+        </div>`).join('');
+
+      document.querySelectorAll('.accBtn').forEach(b => b.addEventListener('click', () => {
+        const panel = b.nextElementSibling;
+        const open = panel.classList.toggle('hidden') === false;
+        b.setAttribute('aria-expanded', String(open));
+        b.querySelector('.accChev').classList.toggle('rotate-180', open);
+      }));
+    }
+
+    /* ============================================================
+       3D MARQUEE — swap these URLs for your own photos (any count).
+       This is the only place to edit the marquee images.
+       ============================================================ */
+    const MQ_IMAGES = [
+      "assets/mq-01.jpeg",
+      "assets/mq-02.jpeg",
+      "assets/mq-03.jpeg",
+      "assets/mq-04.jpeg",
+      "assets/mq-05.jpeg",
+      "assets/mq-06.jpeg",
+      "assets/mq-07.jpeg",
+      "assets/mq-08.jpeg",
+      "https://assets.aceternity.com/hero-highlight.png",
+      "https://assets.aceternity.com/carousel.webp",
+      "https://assets.aceternity.com/placeholders-and-vanish-input.png",
+      "https://assets.aceternity.com/shooting-stars-and-stars-background.png",
+      "https://assets.aceternity.com/signup-form.png",
+      "https://assets.aceternity.com/cloudinary_bkp/stars_sxle3d.png",
+      "https://assets.aceternity.com/spotlight-new.webp",
+      "https://assets.aceternity.com/cloudinary_bkp/Spotlight_ar5jpr.png"
+    ];
+    (function buildMarquee(){
+      const grid = document.getElementById('mqGrid'); if(!grid) return;
+      const cols = 4, buckets = Array.from({length:cols}, () => []);
+      MQ_IMAGES.forEach((src,i) => buckets[i % cols].push(src));
+      grid.innerHTML = buckets.map(list => {
+        const set = list.length ? list : [''];
+        const tiles = set.concat(set).map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+        return `<div class="mq-col">${tiles}</div>`;
+      }).join('');
+    })();
+
+    /* ============================================================
+       i18n — English text in the HTML is the source; LT swaps here.
+       ============================================================ */
+    const I18N = {
+      /* ── hero ── */
+      "Phone Repair Shop · Aleksotas, Kaunas":"Telefonų taisykla · Aleksotas, Kaunas",
+      "Professional phone repair. Same day.":"Profesionalus telefonų remontas. Tą pačią dieną.",
+      "Book a Repair":"Susisiekti",
+      /* ── services grid ── */
+      "Our Services":"Mūsų paslaugos",
+      "Screen Repair":"Ekranų keitimas",
+      "Back Glass Repair":"Nugarėlių keitimas",
+      "Battery Replacement":"Baterijų keitimas",
+      "Fast Diagnostics":"Greita diagnostika",
+      "Computer Repair":"Kompiuterių remontas",
+      "Phone Accessories":"Telefonų priedai",
+      /* ── must-haves ── */
+      "Most Requested Repairs":"Populiariausios paslaugos",
+      "Screen Replacement":"Ekranų keitimas",
+      "iPhone, Samsung, Xiaomi, Huawei and other brands. Original & quality parts.":"iPhone, Samsung, Xiaomi, Huawei ir kitos markės. Originalios ir kokybiškos dalys.",
+      "Back Glass Replacement":"Nugarėlių keitimas",
+      "Cracked back glass on your phone? We replace it fast, same day.":"Sudaužytas galinis stiklas? Pakeičiame greitai, tą pačią dieną.",
+      "Swollen or dead battery? We replace it on the spot — any brand.":"Išsipūtusi ar mirusi baterija? Pakeičiame vietoje – bet kokia markė.",
+      "Free Diagnostics":"Nemokama diagnostika",
+      "Not sure what's wrong? Bring it in — we diagnose for free in minutes.":"Nežinote kas sugedo? Atnešite – diagnozuojame nemokamai per kelias minutes.",
+      "Learn More":"Sužinoti daugiau",
+      /* ── dark slab ── */
+      "4.8 ★ · 42 Google Reviews":"4.8 ★ · 42 Google atsiliepimai",
+      "We fix what others couldn't.":"Sutaisome tai, ko kiti nesugebėjo.",
+      "Our technicians work fast and professionally. We quote a price upfront — no hidden fees. Parts ordered from abroad when not available in Lithuania.":"Meistrai dirba greitai ir profesionaliai. Kainą pasakome iš karto – be paslėptų mokesčių. Dalys užsakomos iš užsienio, jei Lietuvoje nėra.",
+      "Call Us":"Skambinti",
+      /* ── pricing slab ── */
+      "Best price in Kaunas — guaranteed.":"Geriausia kaina Kaune – garantuota.",
+      "Customers consistently praise our pricing. We give you a quote immediately, on the spot — no hidden charges, no surprises.":"Klientai nuolat giria mūsų kainas. Kainą pasakome iš karto, vietoje – be paslėptų mokesčių ir netikėtumų.",
+      "Call (0-600) 32008":"Skambinti (0-600) 32008",
+      "Working Hours":"Darbo valandos",
+      /* ── location slab ── */
+      "Find us: Veiverių g. 153, Kaunas":"Raskite mus: Veiverių g. 153, Kaunas",
+      "Inside the LONGAS shopping centre, Aleksotas district. Mon–Fri 09:00–17:00. Closed weekends.":"LONGAS prekybos centre, Aleksoto rajone. Pn–Pn 09:00–17:00. Savaitgaliais uždarytas.",
+      "Get Directions":"Maršrutas",
+      /* ── reviews ── */
+      "See what our customers say":"Ką sako mūsų klientai",
+      "\"Super fast — fixed my iPhone the same day it stopped working!\" — Lina K. ★★★★★":"Labai greitai – tą pačią dieną sutaisė nebeveikiantį iPhone! – Lina K. ★★★★★",
+      "\"Fixed the phone that others couldn't repair. Work done on the spot, quickly.\" — T. Kani ★★★★★":"Sutaisė telefoną, kurio kiti nesugebėjo! Darbas atliktas vietoje ir greitai. – T. Kani ★★★★★",
+      "\"Professional and cultured service. Diagnosed my laptop issue in minutes — for free.\" — Zdr Spr ★★★★★":"Profesionalus ir kultūringas aptarnavimas. Kompiuterio gedimą nustatė per kelias minutes – už ačiū. – Zdr Spr ★★★★★",
+      "Read":"Skaityti",
+      /* ── contact band ── */
+      "Get in touch":"Susisiekite",
+      "Call (0-600) 32008":"Skambinti (0-600) 32008",
+      "Veiverių g. 153, Kaunas":"Veiverių g. 153, Kaunas",
+      "Mon–Fri 09:00–17:00":"Pn–Pn 09:00–17:00",
+      "Closed weekends":"Š–S uždarytas",
+      /* ── pre-footer ── */
+      "Useful links":"Naudingi saitai",
+      "Country/Region:":"Šalis / regionas:",
+      "Lithuania":"Lietuva",
+      /* ── footer ── */
+      "About Us":"Apie mus",
+      "About the shop":"Apie saloną",
+      "Facebook":"Facebook",
+      "Google Reviews":"Google atsiliepimai",
+      "Contact":"Susisiekti",
+      "Services":"Paslaugos",
+      "Screen Repair":"Ekranų keitimas",
+      "Battery Replacement":"Baterijų keitimas",
+      "Back Glass Repair":"Nugarėlių keitimas",
+      "Diagnostics":"Diagnostika",
+      "Mon–Fri 09:00–17:00":"Pn–Pn 09:00–17:00",
+      "Brands We Repair":"Remontuojamos markės",
+      "Apple iPhone":"Apple iPhone",
+      "Samsung Galaxy":"Samsung Galaxy",
+      "Xiaomi & Huawei":"Xiaomi ir Huawei",
+      "Stay connected":"Sekite mus",
+      "© 2026 Telefonų remontas, Aleksotas · Veiverių g. 153-236, Kaunas":"© 2026 Telefonų remontas, Aleksotas · Veiverių g. 153-236, Kaunas",
+      "Privacy":"Privatumas","Terms of Use":"Naudojimo sąlygos","Accessibility":"Prieinamumas","Cookies":"Slapukai"
+    };
+
+    // Capture translatable text nodes once (skip nav — handled by renderNav — and scripts/styles)
+    const textNodes = [];
+    (function collectText(){
+      const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(n){
+          if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const p = n.parentElement;
+          if(p && p.closest('#navDesktop,#navMobile,[data-no-i18n],script,style')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let n; while((n = tw.nextNode())) textNodes.push({ node:n, en:n.nodeValue });
+    })();
+
+    function applyLang(lang){
+      document.documentElement.lang = lang;
+      textNodes.forEach(({node,en}) => {
+        const key = en.trim();
+        node.nodeValue = (lang === 'lt' && I18N[key] != null) ? en.replace(key, I18N[key]) : en;
+      });
+      const s = document.getElementById('searchInput');
+      if(s) s.placeholder = lang === 'lt' ? 'Ko ieškote?' : 'What are you looking for?';
+      document.title = lang === 'lt'
+        ? 'Telefonų remontas · Aleksotas · Kaunas'
+        : 'Telefonų remontas · Aleksotas · Kaunas';
+      renderNav(lang);
+      document.querySelectorAll('[data-lang-opt]').forEach(b => {
+        const on = b.dataset.langOpt === lang;
+        b.classList.toggle('bg-ink', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('text-graphite', !on);
+      });
+      try { localStorage.setItem('lang', lang); } catch(e){}
+    }
+
+    // Init from saved choice (default English)
+    let initial = 'en';
+    try { initial = localStorage.getItem('lang') || 'en'; } catch(e){}
+    applyLang(initial);
+
+    document.querySelectorAll('[data-lang-opt]').forEach(b =>
+      b.addEventListener('click', () => applyLang(b.dataset.langOpt)));
+
+    // Hamburger toggles the whole drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+  <script>
+  (function(){
+    var ease = 'cubic-bezier(0.22,1,0.36,1)';
+    var fast = 'cubic-bezier(0.25,1,0.5,1)';
+    var srEls = [];
+
+    function sr(el, delay) {
+      if (!el) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.55s ' + delay + 's ' + ease + ', transform 0.55s ' + delay + 's ' + ease;
+      srEls.push(el);
+    }
+
+    // Service icon grid
+    document.querySelectorAll('ul.grid > li').forEach(function(el, i) { sr(el, i * 0.07); });
+
+    // "Most Requested" repair cards
+    document.querySelectorAll('.bg-cloud article').forEach(function(el, i) { sr(el, i * 0.09); });
+
+    // Dark slab inner copy
+    sr(document.querySelector('.bg-ink .relative.max-w-xl'), 0);
+
+    // Shift-it: image column + text column
+    var firstChev = document.querySelector('.chevron');
+    if (firstChev) {
+      var imgCol = firstChev.closest('.relative');
+      sr(imgCol, 0);
+      sr(imgCol && imgCol.nextElementSibling, 0.13);
+    }
+
+    // Location slab inner copy
+    sr(document.querySelector('[class*="bg-gradient-to-r"] .relative.z-10'), 0);
+
+    // Contact band icons
+    document.querySelectorAll('.flex.flex-col.items-center.gap-3.w-32').forEach(function(el, i) { sr(el, i * 0.07); });
+
+    // IntersectionObserver reveal
+    if (typeof IntersectionObserver !== 'undefined') {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (!e.isIntersecting) return;
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+      srEls.forEach(function(el) { io.observe(el); });
+    } else {
+      srEls.forEach(function(el) { el.style.opacity = '1'; el.style.transform = 'none'; });
+    }
+
+    // ─── Button lift micro-interaction ───────────────────────
+    var trans     = 'transform 0.15s ' + fast + ', box-shadow 0.15s ' + fast + ', background-color 0.2s ease, color 0.2s ease';
+    var transDown = 'transform 0.08s ease, box-shadow 0.08s ease, background-color 0.2s ease, color 0.2s ease';
+    document.querySelectorAll('a.bg-primary, a.bg-ink, a.border-ink, a.bg-white.text-ink').forEach(function(btn) {
+      btn.style.transition = trans;
+      var glow = btn.classList.contains('bg-primary') ? '0 6px 20px rgba(2,74,216,0.28)'
+               : btn.classList.contains('bg-ink')     ? '0 6px 18px rgba(26,26,26,0.2)'
+               : '';
+      btn.addEventListener('mouseenter', function() {
+        btn.style.transform = 'translateY(-2px)';
+        if (glow) btn.style.boxShadow = glow;
+      });
+      btn.addEventListener('mouseleave', function() {
+        btn.style.transform = '';
+        btn.style.boxShadow = '';
+      });
+      btn.addEventListener('mousedown', function() {
+        btn.style.transition = transDown;
+        btn.style.transform = 'scale(0.97)';
+        btn.style.boxShadow = '';
+      });
+      btn.addEventListener('mouseup', function() {
+        btn.style.transition = trans;
+        btn.style.transform = 'translateY(-2px)';
+        if (glow) btn.style.boxShadow = glow;
+      });
+    });
+
+    // ─── Stagger carousel nav: lift + click-flash-blue ───────
+    ['stPrev', 'stNext'].forEach(function(id) {
+      var btn = document.getElementById(id);
+      if (!btn) return;
+      var svg = btn.querySelector('svg');
+      var baseTrans = 'transform 0.15s ' + fast + ', background-color 0.25s ease, border-color 0.25s ease';
+      btn.style.transition = baseTrans;
+      btn.addEventListener('mouseenter', function() { btn.style.transform = 'translateY(-2px)'; });
+      btn.addEventListener('mouseleave', function() { btn.style.transform = ''; });
+      btn.addEventListener('click', function() {
+        btn.style.transition = 'none';
+        btn.style.backgroundColor = '#024ad8';
+        btn.style.borderColor = '#024ad8';
+        if (svg) svg.setAttribute('stroke', 'white');
+        setTimeout(function() {
+          btn.style.transition = baseTrans;
+          btn.style.backgroundColor = 'white';
+          btn.style.borderColor = '#e8e8e8';
+          if (svg) svg.setAttribute('stroke', '#1a1a1a');
+        }, 320);
+      });
+    });
+
+    // ─── Nav link hover underline slide ──────────────────────
+    document.querySelectorAll('#navDesktop a:not([class*="bg"])').forEach(function(a) {
+      a.style.transition = 'color 0.2s ease';
+    });
+
+    // ─── Review section: white panel scroll entrance ──────────
+    var revPanel = document.querySelector('section[style*="024ad8"] .bg-white');
+    if (revPanel) {
+      revPanel.style.opacity = '0';
+      revPanel.style.transform = 'translateY(28px) scale(0.985)';
+      revPanel.style.transformOrigin = 'center top';
+      revPanel.style.transition = 'opacity 0.7s ' + ease + ', transform 0.7s ' + ease;
+      if (typeof IntersectionObserver !== 'undefined') {
+        var panelIO = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (!e.isIntersecting) return;
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'none';
+            panelIO.unobserve(e.target);
+          });
+        }, { threshold: 0.06 });
+        panelIO.observe(revPanel);
+      } else {
+        revPanel.style.opacity = '1';
+        revPanel.style.transform = 'none';
+      }
+    }
+
+    // ─── Review section: blob drift animations ────────────────
+    var blobs = document.querySelectorAll('section[style*="024ad8"] > div[style*="pointer-events:none"]');
+    var drifts = [
+      'blobDrift1 7s ease-in-out infinite',
+      'blobDrift2 9s ease-in-out infinite 1s',
+      'blobDrift3 5.5s ease-in-out infinite 0.5s'
+    ];
+    blobs.forEach(function(b, i) { if (drifts[i]) b.style.animation = drifts[i]; });
+  })();
+  </script>
+</body>
+</html>
